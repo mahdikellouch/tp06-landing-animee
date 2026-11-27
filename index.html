@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Nova — Agence digitale</title>
+  <!-- Mise en page de base : FOURNIE, ne pas modifier -->
+  <link rel="stylesheet" href="css/base.css">
+  <!-- Feuille d'animations COMPLÉTÉE (solution TP06) -->
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Barre de navigation : transition de couleur sur les liens (Ex. 1) -->
+  <header class="navbar-site">
+    <a class="marque" href="#accueil">Studio <span>Nova</span></a>
+    <nav>
+      <a href="#accueil">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#apercu">Aperçu</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero : dégradé animé + apparition en cascade du titre, du texte et des boutons (Ex. 5 et 6) -->
+  <section class="hero" id="accueil">
+    <h1>Studio Nova</h1>
+    <p class="accroche">Agence digitale : stratégie, design et développement web.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#contact">Démarrer</a>
+      <a class="btn btn-ghost" href="#services">En savoir plus</a>
+    </div>
+  </section>
+
+  <!-- Chiffres clés -->
+  <section class="stats">
+    <div class="stat"><strong>250+</strong><span>Clients accompagnés</span></div>
+    <div class="stat"><strong>12</strong><span>Projets livrés</span></div>
+    <div class="stat"><strong>98 %</strong><span>Satisfaction</span></div>
+  </section>
+
+  <!-- Services : cartes qui réagissent au survol (Ex. 2 et 3), icônes transformées (Ex. 3) -->
+  <section class="services" id="services">
+    <h2>Nos services</h2>
+    <p class="section-sous-titre">Trois expertises pour faire grandir votre projet.</p>
+    <div class="grille-services">
+      <div class="carte-service">
+        <span class="icone" aria-hidden="true">📊</span>
+        <h3>Analyse</h3>
+        <p>Étude de vos besoins et de vos utilisateurs : on part du problème, pas de la solution.</p>
+      </div>
+      <div class="carte-service">
+        <span class="icone" aria-hidden="true">🎨</span>
+        <h3>Design</h3>
+        <p>Identité visuelle et maquettes haute fidélité, pensées d'abord pour le mobile.</p>
+      </div>
+      <div class="carte-service">
+        <span class="icone" aria-hidden="true">💻</span>
+        <h3>Développement</h3>
+        <p>Intégration soignée et mise en ligne performante, du HTML pur aux frameworks.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aperçu : carte flip 3D au survol (Ex. 4), zoom + filtre sur le visuel (Ex. 8) -->
+  <section class="apercu" id="apercu">
+    <h2>Aperçu de notre méthode</h2>
+    <p class="section-sous-titre">Survolez la carte : elle se retourne pour révéler notre méthode.</p>
+    <div class="scene">
+      <div class="flip-inner">
+        <div class="face face-avant">
+          <img src="assets/visuel.png" alt="Visuel du produit Studio Nova">
+          <span class="face-legende">Face avant — le produit</span>
+        </div>
+        <div class="face face-arriere">
+          <h3>Notre méthode</h3>
+          <p>Analyser → Concevoir → Développer → Livrer. Quatre étapes, un seul interlocuteur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages : apparition en cascade au chargement (Ex. 6) -->
+  <section class="temoignages" id="temoignages">
+    <h2>Ils nous font confiance</h2>
+    <div class="grille-temoignages">
+      <figure class="carte-temoignage">
+        <blockquote>« Une équipe à l'écoute, un site livré avant la deadline. »</blockquote>
+        <figcaption>Yasmine B. — Bijouterie Amal</figcaption>
+      </figure>
+      <figure class="carte-temoignage">
+        <blockquote>« Le site est rapide et fonctionne parfaitement sur mobile. »</blockquote>
+        <figcaption>Omar T. — Resto Marrakech</figcaption>
+      </figure>
+      <figure class="carte-temoignage">
+        <blockquote>« Des animations élégantes qui mettent en valeur nos produits. »</blockquote>
+        <figcaption>Salma E. — Studio Salma</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Appel à l'action : bouton pulsant en continu (Ex. 6), pause au survol -->
+  <section class="cta" id="contact">
+    <h2>Prêt à démarrer votre projet ?</h2>
+    <p>Parlez-nous de votre idée : réponse sous 24 h.</p>
+    <a class="btn btn-pulsant" href="mailto:contact@studionova.ma">Je m'inscris maintenant</a>
+  </section>
+
+  <!-- Pied de page : transition de couleur sur les liens (Ex. 1) -->
+  <footer class="pied">
+    <nav>
+      <a href="#accueil">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p>© 2026 Studio Nova — Landing page animée · TP06 M104</p>
+  </footer>
+
+</body>
+</html>

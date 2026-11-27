@@ -1,0 +1,134 @@
+/* ============================================================
+   Studio Nova — Landing page · base.css (FOURNIE — NE PAS MODIFIER)
+   Mise en page et couleurs de la landing page (TP06 M104).
+   Aucune animation ici : c'est animations.css qui habille le mouvement.
+   ============================================================ */
+
+:root{
+  --principale:#4c1d95;
+  --violet:#6d28d9;
+  --secondaire:#ede9fe;
+  --accent:#d97706;
+  --fond:#f3efff;
+  --texte:#2a1f4a;
+  --sombre:#2e1065;
+  --gris:#5b5470;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  color:var(--texte);
+  background:var(--fond);
+  line-height:1.65;
+}
+
+h2{color:var(--principale);font-size:1.7rem;margin-bottom:6px}
+.section-sous-titre{color:var(--gris);margin-bottom:22px}
+
+/* ===== Barre de navigation ===== */
+.navbar-site{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;
+  background:var(--sombre);
+}
+.marque{color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem}
+.marque span{color:#fbbf24}
+.navbar-site nav{display:flex;gap:22px}
+.navbar-site nav a{color:#e9d5ff;text-decoration:none;font-weight:600}
+.navbar-site nav a:hover{color:#fff}
+
+@media (max-width:520px){
+  .navbar-site{flex-direction:column;gap:8px;padding:12px 16px}
+  .navbar-site nav{gap:14px;flex-wrap:wrap;justify-content:center}
+}
+
+/* ===== Boutons (état statique — les transitions viennent de animations.css) ===== */
+.btn{
+  display:inline-block;text-decoration:none;text-align:center;
+  padding:12px 26px;border-radius:10px;
+  font-weight:700;font-size:.95rem;cursor:pointer;
+}
+.btn-primary{background:var(--violet);color:#fff}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.btn-pulsant{background:var(--accent);color:#fff;font-size:1.05rem;padding:14px 34px}
+
+/* ===== Hero ===== */
+.hero{
+  background:linear-gradient(135deg,var(--sombre),var(--principale),var(--violet));
+  color:#fff;text-align:center;
+  padding:74px 20px 66px;
+}
+.hero h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:10px}
+.hero .accroche{font-size:1.1rem;opacity:.95;margin-bottom:26px}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ===== Stats ===== */
+.stats{
+  display:flex;justify-content:center;gap:14px;flex-wrap:wrap;
+  padding:26px 20px;background:#fff;border-bottom:1px solid #e5e0f2;
+}
+.stat{display:flex;flex-direction:column;align-items:center;min-width:150px}
+.stat strong{font-size:1.7rem;color:var(--principale)}
+.stat span{color:var(--gris);font-size:.9rem}
+
+/* ===== Sections communes ===== */
+.services,.apercu,.temoignages{max-width:1000px;margin:0 auto;padding:44px 20px 10px}
+.temoignages{padding-bottom:44px}
+
+/* ===== Services ===== */
+.grille-services{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+}
+.carte-service{
+  background:#fff;border:1px solid #e5e0f2;border-radius:16px;
+  padding:22px 20px;box-shadow:0 1px 3px rgba(42,31,74,.08);
+}
+.carte-service .icone{font-size:2rem;line-height:1}
+.carte-service h3{color:var(--principale);margin:10px 0 6px;font-size:1.08rem}
+.carte-service p{color:var(--gris);font-size:.94rem}
+
+/* ===== Aperçu (flip card) ===== */
+.scene{
+  width:min(360px,100%);height:240px;
+  margin:0 auto;cursor:pointer;
+}
+.flip-inner{position:relative;width:100%;height:100%}
+.face{
+  position:absolute;inset:0;border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.face-avant{background:#fff;border:1px solid #e5e0f2}
+.face-avant img{display:block;width:100%;height:82%;object-fit:cover}
+.face-legende{font-weight:700;color:var(--principale);padding:8px 0;font-size:.92rem}
+.face-arriere{background:var(--sombre);color:#fff;transform:rotateY(180deg);padding:24px;text-align:center}
+.face-arriere h3{color:#fbbf24;margin-bottom:8px}
+.face-arriere p{font-size:.95rem}
+
+/* ===== Témoignages ===== */
+.grille-temoignages{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+.carte-temoignage{
+  background:var(--secondaire);border-radius:14px;padding:18px 20px;
+}
+.carte-temoignage blockquote{font-style:italic;color:#372060}
+.carte-temoignage figcaption{margin-top:8px;font-weight:700;color:var(--principale);font-size:.9rem}
+
+/* ===== Appel à l'action ===== */
+.cta{
+  background:var(--principale);color:#fff;text-align:center;
+  padding:52px 20px;
+}
+.cta h2{color:#fff}
+.cta p{opacity:.9;margin:8px 0 24px}
+
+/* ===== Pied de page ===== */
+.pied{background:var(--sombre);color:#cbb8f5;text-align:center;padding:26px 20px}
+.pied nav{display:flex;gap:24px;justify-content:center;margin-bottom:10px}
+.pied a{color:#cbb8f5;text-decoration:none;font-weight:600}
+.pied p{font-size:.88rem}

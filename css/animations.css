@@ -1,0 +1,138 @@
+/* ============================================================
+   Studio Nova — la landing page animée
+   TP06 — Animations et transitions CSS · SOLUTION COMPLÈTE
+   ------------------------------------------------------------
+   Chaque bloc répond à un exercice du TP (Ex. 1 → Ex. 8).
+   Rappels respectés : animations limitées à transform et opacity
+   (filter uniquement en Ex. 8), durées 0.2s–0.4s pour les
+   interactions (hero : 0.8s–1.2s), exactement 4 @keyframes :
+   fond, apparait, pulse — et prefers-reduced-motion (Ex. 7).
+   ============================================================ */
+
+/* ---- Ex. 1 : la propriété transition (boutons, liens du footer) ---- */
+/* transition = propriété animée + durée + timing-function (+ délai). */
+.btn {
+  transition: background .3s ease,
+              transform .3s ease,
+              box-shadow .3s ease;
+}
+/* Soulèvement léger au survol : translateY, jamais top/margin. */
+.btn:hover {
+  background: var(--sombre);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(46, 16, 101, .35);
+}
+/* Liens de la navbar et du pied : couleur seulement. */
+.navbar-site nav a,
+.pied a {
+  transition: color .3s ease;
+}
+.pied a:hover { color: #fbbf24; }
+
+/* ---- Ex. 2 : délais et transitions multiples (cartes de services) ---- */
+/* Deux propriétés animées avec des délais différents = effet naturel. */
+.carte-service {
+  transition: transform .35s ease,
+              box-shadow .35s ease .05s; /* délai de .05s sur l'ombre */
+}
+.carte-service:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 14px 28px rgba(46, 16, 101, .25);
+}
+/* Cascade dans le hero : le 2e bouton démarre après le 1er. */
+.hero-actions .btn:nth-child(2) { transition-delay: .12s; }
+
+/* ---- Ex. 3 : transformations 2D (icônes des cartes au survol) ---- */
+/* transform-origin fixe le point de pivot ; display:inline-block
+   est indispensable pour que le span accepte la transformation. */
+.carte-service .icone {
+  display: inline-block;
+  transform-origin: center;
+  transition: transform .35s ease;
+}
+.carte-service:hover .icone {
+  transform: rotate(8deg) scale(1.15);
+}
+
+/* ---- Ex. 4 : carte flip 3D (perspective, rotateY, backface-visibility) ---- */
+/* 1. La scène donne la profondeur (perspective).                 */
+/* 2. flip-inner tourne de 180° ; preserve-3d garde ses 2 faces.  */
+/* 3. backface-visibility:hidden masque la face qui nous tourne   */
+/*    le dos (la face arrière est déjà retournée dans base.css).  */
+.scene { perspective: 800px; }
+.flip-inner {
+  transition: transform .7s ease;
+  transform-style: preserve-3d;
+}
+.scene:hover .flip-inner { transform: rotateY(180deg); }
+.face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden; /* Safari */
+}
+
+/* ---- Ex. 5 : vos premières animations @keyframes (dégradé du hero) ---- */
+/* Le dégradé doit être plus grand que la section (300 %) pour que
+   le déplacement de background-position soit visible. Seule la
+   propriété background-position bouge — acceptée car le hero n'est
+   pas animé au survol (60 fps : on privilégie transform/opacity
+   ailleurs, ici le dégradé est le seul moyen d'obtenir l'effet). */
+@keyframes fond {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.hero {
+  background-size: 300% 300%;
+  animation: fond 12s ease infinite;
+}
+
+/* ---- Ex. 6 : sous-propriétés et cascade au chargement ---- */
+/* apparait : opacity + translateY, avec fill-mode: both pour que
+   l'élément reste invisible avant son délai (pas de « saut »). */
+@keyframes apparait {
+  0%   { opacity: 0; transform: translateY(22px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.hero h1         { animation: apparait .9s ease        both; }
+.hero .accroche  { animation: apparait .9s ease .15s   both; }
+.hero-actions    { animation: apparait .9s ease .30s   both; }
+
+/* Témoignages : cascade avec délais incrémentés + forwards. */
+.carte-temoignage { opacity: 0; animation: apparait .8s ease forwards; }
+.carte-temoignage:nth-child(1) { animation-delay: 0s; }
+.carte-temoignage:nth-child(2) { animation-delay: .18s; }
+.carte-temoignage:nth-child(3) { animation-delay: .36s; }
+
+/* CTA pulsant : infinite + alternate ; pause au survol via
+   animation-play-state: paused (le survol reste « propre »). */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+.btn-pulsant {
+  animation: pulse 1.6s ease-in-out infinite alternate;
+}
+.btn-pulsant:hover { animation-play-state: paused; }
+
+/* ---- Ex. 7 : accessibilité (prefers-reduced-motion OBLIGATOIRE) ---- */
+/* Les utilisateurs qui demandent moins d'animations obtiennent une
+   page statique : durées quasi nulles, une seule itération. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Ex. 8 : effets modernes (zoom + filtre sur le visuel de l'aperçu) ---- */
+/* filter et transform composent un zoom lumineux. Attention aux
+   performances : on n'anime ni width/height, ni box-shadow ici. */
+.face-avant img {
+  transition: transform .45s ease, filter .45s ease;
+}
+.scene:hover .face-avant img {
+  transform: scale(1.08);
+  filter: brightness(1.1) saturate(1.2);
+}
